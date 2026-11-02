@@ -84,7 +84,9 @@ and that a missing package gets a real 404.
   or delete of the bytes. A consumer's lockfile pins the
   hash; changing it breaks every one of them. To fix a release, publish a new version.
 - **Scope** — this is the official registry: `@kama/*` only. `@std` is reserved forever — the standard
-  library ships inside the compiler and is never a package.
+  library ships inside the compiler and is never a package. `@kyoten` is reserved for Cosmic Canopy's game engine,
+  and serves nothing until its first package is ready; `tools/check.py` says what opening it takes. The compiler keeps
+  no list of scopes, so a scope is held here.
 - **Secrets** — no tarball may contain a secret-shaped file: `.env` and `.env.*`, private keys (`*.pem`,
   `*.key`, `id_rsa` …), `.netrc`/`.npmrc`/`.pypirc`, `kama.local.json`. A template such as `.env.example`
   is fine. Before 0.9.452, `kama publish` tarred the project directory without reading `.gitignore`; from

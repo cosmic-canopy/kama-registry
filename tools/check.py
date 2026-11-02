@@ -11,7 +11,7 @@ and this repo accepts commits from anywhere git does — so the host enforces th
               changes — not its integrity, tarball, revision or dependencies. A lockfile pins the hash;
               changing it breaks every consumer. The bytes themselves are held by the bucket's lock, which
               refuses any overwrite or delete, forever.
-  scope       this is the OFFICIAL registry: it serves `@kama/*` and nothing else, and never `@std/*`
+  scope       this is the OFFICIAL registry: it serves `@kama/*` and nothing else, and `@std` and `@kyoten` are reserved
   secrets     no tarball contains a secret-shaped file (.env, private keys, credential files). Before 0.9.452
               `kama publish` tarred the directory and ignored .gitignore, so a gitignored .env shipped;
               from 0.9.452 it ships only committed, git-tracked files and refuses these names itself. But
@@ -43,7 +43,12 @@ import hashlib, io, json, os, re, subprocess, sys, tarfile, urllib.error, urllib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TREE = os.path.join(ROOT, 'registry')
 PREFIX = 'registry/'
-OFFICIAL, RESERVED = '@kama/', '@std/'
+OFFICIAL = '@kama/'
+# A reserved scope serves nothing here, from anyone. The compiler keeps no list of scopes, so this is where one is held.
+# To open @kyoten when its first package is ready: serve it beside @kama here, and give it its own three rules in REDIRECTS
+# and registry/_redirects (they name their scope, so without them its tarballs answer 404), measured with `./ops preview`.
+RESERVED = {'@std': '`@std` is reserved — the standard library ships inside the compiler',
+            '@kyoten': "`@kyoten` is reserved for Cosmic Canopy's game engine, and is not open yet (tools/check.py says what opening it takes)"}
 INTEGRITY = re.compile(r'^sha256-([0-9a-f]{64})$')
 SITE_FILES = {'404.html', '_redirects'}
 CATALOG = 'catalog.json'
@@ -197,7 +202,8 @@ def main():
         label = f'{PREFIX}{pkg}/index.json'
         idx = load(ipath, label)
         if idx is None: continue
-        if pkg.startswith(RESERVED): err(f'{label}: `@std` is reserved — the standard library ships inside the compiler')
+        reserved = RESERVED.get(pkg.split('/')[0])
+        if reserved: err(f'{label}: {reserved}')
         elif not pkg.startswith(OFFICIAL): err(f'{label}: this is the official registry; it serves `@kama/*` only')
         if idx.get('name') != pkg: err(f'{label}: "name" is {idx.get("name")!r} but the path says {pkg!r}')
         seen = {}

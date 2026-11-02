@@ -24,7 +24,8 @@ https://registry.kama-lang.org. Read `README.md` first.
   `./ops preview`). `tools/check.py` holds all three lines down.
 - **A published version is permanent.** Do not "fix" one — bump the package's version and publish again.
   `tools/check.py` refuses a changed or removed version, and CI will not deploy past it.
-- **`@kama/*` only.** This is the curated official registry. `@std` is reserved forever.
+- **`@kama/*` only.** This is the curated official registry. `@std` is reserved forever. `@kyoten` is reserved for
+  Cosmic Canopy's game engine and is not open yet; `tools/check.py` says what opening it takes.
 - **Do not add a `_headers` file** without measuring. Cloudflare Pages merges every matching rule, so a
   rule meant to make tarballs immutable also matches `index.json` — and an index cached forever hides
   every later publish.
