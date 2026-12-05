@@ -6,13 +6,13 @@ cd "$(dirname "$0")"
 REG="$(pwd)/registry"
 [ -f .env ] && { set -a; . ./.env; set +a; }
 KAMA="${KAMA:-kama}"
-PROJECT=kama-registry                     # the Cloudflare Pages project (declared in cstar/provisioning)
+PROJECT=kama-registry                     # the Cloudflare Pages project (declared in kama/provisioning)
 HOST=https://registry.kama-lang.org
-BUCKET=kama-registry-tarballs             # the R2 bucket holding every tarball (declared in cstar/provisioning)
+BUCKET=kama-registry-tarballs             # the R2 bucket holding every tarball (declared in kama/provisioning)
 WRANGLER="${WRANGLER:-npx --yes wrangler@3}"
 # The pages people read are built by the kama repository's tools/site/registry.mjs (layout, stylesheet and
 # highlighter shared with kama-lang.org). CI checks it out at a pinned commit; here, a checkout beside this one.
-KAMA_REPO="${KAMA_REPO:-../cstar}"
+KAMA_REPO="${KAMA_REPO:-../kama}"
 
 sha256() { python3 -c 'import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$1"; }
 
@@ -42,7 +42,7 @@ kama registry ops — usage: ./ops <task>
   migrate               one-time: move tarballs still tracked in registry/ into the bucket, and commit
   check [<ref>]         integrity, scope, catalog and write-once checks (default base: origin/main, else HEAD)
   site                  build the pages into _site/ — registry/ copied as is, plus the pages people read
-                        (KAMA_REPO names the kama checkout to build them with; default ../cstar)
+                        (KAMA_REPO names the kama checkout to build them with; default ../kama)
   preview               site, then serve _site/ locally as Pages would (wrangler pages dev, _redirects included)
   deploy                build and deploy _site/ to Cloudflare Pages by hand (CI does this on push to main)
   verify                live index.json and catalog.json = tree, every tarball (through the redirect) = its
