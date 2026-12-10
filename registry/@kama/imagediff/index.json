@@ -1,0 +1,6 @@
+{
+  "name": "@kama/imagediff",
+  "versions": [
+    { "version": "0.1.0", "integrity": "sha256-8225ccd285d7c7814fe35e5ac9397ca7d515742f7037b024f00427326f622c44", "tarball": "@kama/imagediff/0.1.0.tar.gz", "revision": "git:4169781bbf6e9001a0e2c5d9f95378b94cbc28c9", "license": "MIT OR Apache-2.0", "description": "Image comparison for every kama target, on @kama/image: byte for byte, and NVIDIA's FLIP, a perceptual metric", "repository": "https://github.com/cosmic-canopy/kama-imagediff", "keywords": ["image", "diff", "compare", "flip", "golden"], "dependencies": { "@kama/image": { "version": "^0.1.0" } } }
+  ]
+}
