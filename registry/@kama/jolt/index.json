@@ -1,0 +1,6 @@
+{
+  "name": "@kama/jolt",
+  "versions": [
+    { "version": "0.1.0", "integrity": "sha256-d4fed03ff06afe4167f977c03d2e43a4372f0607f34bfa1d20ac4c1a2e3a8f1a", "tarball": "@kama/jolt/0.1.0.tar.gz", "revision": "git:0054a69db39b9627578f4e91b4ebd443277e5369", "license": "MIT OR Apache-2.0", "description": "Jolt Physics for every kama target: rigid bodies, shapes, a character controller and queries, deterministic across platforms", "repository": "https://github.com/cosmic-canopy/kama-jolt", "keywords": ["physics", "jolt", "rigid-body", "collision", "character"] }
+  ]
+}
