@@ -1,0 +1,6 @@
+{
+  "name": "@kama/graphics",
+  "versions": [
+    { "version": "0.1.0", "integrity": "sha256-23046b8045d803141f2edf945c2217d178b794f2e157c4323d8fc15169ddfac5", "tarball": "@kama/graphics/0.1.0.tar.gz", "revision": "git:e1cd12c471e402c06e697ec23dd4749c419a59d2", "license": "MIT OR Apache-2.0", "description": "A lightweight 3D graphics library on @kama/gpu: scenes, meshes, materials, lights and cameras", "repository": "https://github.com/cosmic-canopy/kama-graphics", "keywords": ["graphics", "scene", "webgpu", "rendering"], "dependencies": { "@kama/gpu": { "version": "^0.1.0" }, "@kama/image": { "version": "^0.1.0" }, "@kama/window": { "version": "^0.1.0" } } }
+  ]
+}
