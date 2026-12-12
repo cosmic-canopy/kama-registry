@@ -1,0 +1,6 @@
+{
+  "name": "@kama/window",
+  "versions": [
+    { "version": "0.1.0", "integrity": "sha256-fe76eadc7c6ee49db1b85a565fdc0fa78a042a387f603b805172d09827648c49", "tarball": "@kama/window/0.1.0.tar.gz", "revision": "git:713cecf32bf486a4390e1a3d9b6b96018ecb18ce", "license": "MIT OR Apache-2.0", "description": "A window and its events: several windows and a headless mode, one coalescing event queue, physical keys and text, gamepads", "repository": "https://github.com/cosmic-canopy/kama-window", "keywords": ["window", "input", "events", "keyboard", "gamepad"] }
+  ]
+}
