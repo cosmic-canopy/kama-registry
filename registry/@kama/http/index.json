@@ -1,0 +1,6 @@
+{
+  "name": "@kama/http",
+  "versions": [
+    { "version": "0.1.0", "integrity": "sha256-b0f67a213a2ea775afd3f2e5274397620756ad0c8c5f0f6e47ec5387a073c39f", "tarball": "@kama/http/0.1.0.tar.gz", "revision": "git:efdc2eb50273803c4c2762f2fb738180fb238b39", "license": "MIT OR Apache-2.0", "description": "HTTP/1.1 server with routing, files and server-sent events on macOS and Linux, and the browser's fetch, uploads and event streams on wasm", "repository": "https://github.com/cosmic-canopy/kama-http", "keywords": ["http", "server", "router", "fetch", "sse"] }
+  ]
+}
