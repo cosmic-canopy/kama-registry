@@ -1,0 +1,6 @@
+{
+  "name": "@kama/gdk_windows",
+  "versions": [
+    { "version": "0.1.1", "integrity": "sha256-0164a827a365cb2a46d17d98da90350ddd3f564bf434d66caf040961d808201b", "tarball": "@kama/gdk_windows/0.1.1.tar.gz", "revision": "git:2aafeb8fc8913e6252c898c57bab0066b781ec4d", "license": "MIT OR Apache-2.0", "description": "The PC half of the Microsoft GDK as a kama platform: the GDK_WINDOWS target a game adopts, the game runtime started around main, and makepkg packaging", "repository": "https://github.com/cosmic-canopy/kama-gdk-windows", "keywords": ["gdk", "windows", "packaging", "platform"] }
+  ]
+}
