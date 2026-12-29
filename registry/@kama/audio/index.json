@@ -1,0 +1,6 @@
+{
+  "name": "@kama/audio",
+  "versions": [
+    { "version": "0.1.0", "integrity": "sha256-71a3f001c24dd4d81d38266cc3eb99b14dd15843528caa0546d4c507325edc19", "tarball": "@kama/audio/0.1.0.tar.gz", "revision": "git:66828e3b9618bf88fda2265689765def05a92c71", "license": "MIT OR Apache-2.0", "description": "An audio library on the browser's Web Audio and the same API natively: playback, mixing, effects and spatial sound", "repository": "https://github.com/cosmic-canopy/kama-audio", "keywords": ["audio", "sound", "web-audio", "mixing", "dsp"] }
+  ]
+}
